@@ -2,26 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-white text-ds-textGray antialiased;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@layer components {
+  .container-custom {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply bg-accent hover:bg-accent-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+  }
+
+  .btn-outline {
+    @apply bg-transparent border-2 border-white hover:bg-white hover:text-primary text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .section-padding {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .heading-primary {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold text-primary mb-4;
+  }
+
+  .heading-secondary {
+    @apply text-2xl sm:text-3xl lg:text-4xl font-bold text-primary mb-4;
+  }
+
+  .heading-tertiary {
+    @apply text-xl sm:text-2xl font-semibold text-primary mb-3;
+  }
+
+  .text-body {
+    @apply text-base sm:text-lg leading-relaxed text-ds-textGray;
+  }
+
+  .text-muted {
+    @apply text-ds-textMuted;
+  }
+
+  .label-text {
+    @apply text-sm font-semibold uppercase tracking-wider text-accent;
   }
 }

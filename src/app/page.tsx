@@ -1,101 +1,185 @@
-import Image from "next/image";
+import Link from 'next/link';
+import Card from '@/components/Card';
 
-export default function Home() {
+export const metadata = {
+  title: 'Home',
+  description: 'DATASYSTEMS - Software Development & IT Consulting for government, healthcare, and banking in Kosovo.',
+};
+
+export default function HomePage() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-primary via-primary-dark to-primary-light text-white">
+        <div className="container-custom section-padding">
+          <div className="max-w-3xl">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+              Software and IT for Organizations That Can&apos;t Afford Failure
+            </h1>
+            <p className="text-xl text-gray-300 mb-8 leading-relaxed">
+              We deliver application software and IT support services to businesses and governmental organizations across Kosovo—with a core focus on security, data protection, and privacy.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link href="/contact" className="btn-secondary text-center">
+                Discuss Your Project
+              </Link>
+              <Link href="/projects" className="btn-outline text-center">
+                View Our Projects
+              </Link>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* Sectors */}
+      <section className="bg-white section-padding">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <p className="label-text mb-3">Who We Serve</p>
+            <h2 className="heading-secondary">Serving Regulated Industries</h2>
+            <p className="text-body max-w-2xl mx-auto">
+              We work with organizations where reliability, security, and data integrity are mandatory.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Card hover={true}>
+              <div className="text-center">
+                <div className="w-14 h-14 bg-ds-lightGray rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-primary mb-2">Government</h3>
+                <p className="text-sm">
+                  Ministries, municipalities, and public institutions across Kosovo.
+                </p>
+              </div>
+            </Card>
+            <Card hover={true}>
+              <div className="text-center">
+                <div className="w-14 h-14 bg-ds-lightGray rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-primary mb-2">Healthcare</h3>
+                <p className="text-sm">
+                  Hospitals, clinics, and health networks requiring reliable systems.
+                </p>
+              </div>
+            </Card>
+            <Card hover={true}>
+              <div className="text-center">
+                <div className="w-14 h-14 bg-ds-lightGray rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-semibold text-primary mb-2">Banking</h3>
+                <p className="text-sm">
+                  Banks, financial institutions, and payment systems.
+                </p>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="bg-ds-lightGray section-padding">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <p className="label-text mb-3">What We Do</p>
+            <h2 className="heading-secondary">Our Services</h2>
+            <p className="text-body max-w-2xl mx-auto">
+              Software development, IT infrastructure, and managed services—with particular depth in healthcare and banking.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card title="Custom Software">
+              <p>
+                Application design and delivery for complex workflows. Case management, EHR, financial systems.
+              </p>
+            </Card>
+            <Card title="IT Infrastructure">
+              <p>
+                WAN/LAN design, 24/7 monitoring, virtualization (VMware, Zero Client, Private Cloud).
+              </p>
+            </Card>
+            <Card title="Managed Services">
+              <p>
+                Help desk outsourcing, user management, SLA-based maintenance for critical systems.
+              </p>
+            </Card>
+            <Card title="Device Maintenance">
+              <p>
+                Support for ATMs, POS terminals, TCRs, kiosks, and other self-service devices.
+              </p>
+            </Card>
+          </div>
+          <div className="text-center mt-10">
+            <Link href="/services" className="btn-primary">
+              View All Services
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Preview */}
+      <section className="bg-white section-padding">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <p className="label-text mb-3">Our Work</p>
+            <h2 className="heading-secondary">Selected Projects</h2>
+            <p className="text-body max-w-2xl mx-auto">
+              Systems we&apos;ve delivered across government, healthcare, and financial services.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { name: 'Kosovo Health Information System', sector: 'Healthcare' },
+              { name: 'Bank Card System', sector: 'Banking' },
+              { name: 'Property Tax Management', sector: 'Government' },
+              { name: 'Case Management System', sector: 'Government' },
+              { name: 'Customer ID & Verification', sector: 'Banking' },
+              { name: 'Dental Clinic EHR', sector: 'Healthcare' },
+            ].map((project, index) => (
+              <div
+                key={index}
+                className="bg-ds-lightGray border border-ds-borderGray rounded-lg p-5 hover:shadow-md transition-shadow"
+              >
+                <span className="text-xs font-semibold text-accent uppercase tracking-wider">
+                  {project.sector}
+                </span>
+                <h3 className="text-base font-semibold text-primary mt-2">{project.name}</h3>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <Link href="/projects" className="btn-primary">
+              View All Projects
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="bg-primary text-white section-padding">
+        <div className="container-custom text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4">Ready to Discuss Your Project?</h2>
+          <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
+            Tell us what you need. We respond within one business day.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/contact" className="btn-secondary text-center">
+              Contact Us
+            </Link>
+            <Link href="/about" className="bg-transparent border-2 border-accent hover:bg-accent text-accent hover:text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 text-center">
+              Learn More About Us
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
